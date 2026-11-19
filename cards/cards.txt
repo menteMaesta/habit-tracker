@@ -1,0 +1,3 @@
+Where does var stop and where do let/const stop? | at the function level var stops. let/const stops at the nearest block {}.
+Can you change a property of a const object? | yes you can do const x = {title: '', cost: 0.0}; x.title = 'Ramekin'. But x = {} fails because only reasignment is blocked
+What problem does Redux solve? | State sharing by using a global store. This way any component can access the shared store by using selectors and can modify it dispatching actions which reducers turn into the next state so every change is predictable and traceable
