@@ -1,3 +1,14 @@
 Where does var stop and where do let/const stop? | at the function level var stops. let/const stops at the nearest block {}.
 Can you change a property of a const object? | yes you can do const x = {title: '', cost: 0.0}; x.title = 'Ramekin'. But x = {} fails because only reasignment is blocked
 What problem does Redux solve? | State sharing by using a global store. This way any component can access the shared store by using selectors and can modify it dispatching actions which reducers turn into the next state so every change is predictable and traceable
+
+What does Object.is compare? | Reference identity: whether both values are the same object in memory.
+0 || 'x' vs 0 ?? 'x'? | 'x' vs 0. || falls back on any falsy value, ?? only on null/undefined.
+const { a: { b } } = obj when obj.a is undefined? | It throws a TypeError. Use obj.a?.b ?? default instead.
+Does { ...obj } deep copy? | No. It's shallow, so nested objects are shared with the original.
+What do sort/reverse/splice mutate, and what are their non-mutating twins? | They mutate the array in place. Use toSorted, toReversed, toSpliced, plus with for index assignment.
+What type does arr.find() return? | | undefined, so you must handle the not-found case.
+Why does the build script run tsc -b? | Vite strips types without checking them, so tsc is the type-check step.
+What does strict enable that matters most? | strictNullChecks and noImplicitAny (implicit any only; you can still write any explicitly).
+Is mutating a fresh local copy OK? | Yes. The rule is never to mutate data that someone else holds a reference to. That's how Immer works.
+reminder?: vs reminder: T | null? | ? suits optional props and inputs. null suits stored or serialized data, because JSON.stringify drops undefined keys.
