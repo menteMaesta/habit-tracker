@@ -45,18 +45,11 @@ export function setReminder(
   id: string,
   time: string | undefined,
 ): Habit[] {
-  return habits.map((h) => {
-    if (id !== h.id) return h;
-
-    return time === undefined
-      ? {
-          id: h.id,
-          name: h.name,
-          completedDates: h.completedDates,
-          frequency: h.frequency,
-        }
-      : { ...h, reminder: { time } };
-  });
+  return habits.map((h) =>
+    h.id == id
+      ? { ...h, reminder: time === undefined ? undefined : { time } }
+      : h,
+  );
 }
 
 export function getHabitName(habits: Habit[], id: string): string {
