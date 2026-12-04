@@ -18,6 +18,7 @@ import {
   sortByMostCompleted,
   totalCompletions,
 } from "./lib/stats";
+import { streak } from "./lib/streak";
 
 function App() {
   let habits: Habit[] = deepFreeze([
@@ -54,6 +55,14 @@ function App() {
   console.log("any done on:", isAnyDoneOn(habits, "20-30-2029"));
   console.log("most completed", sortByMostCompleted(habits));
   console.log("total completions", totalCompletions(habits));
+  const testHabit = createHabit({ name: "Test habit", frequency: "daily" });
+  testHabit.completedDates = [
+    "2026-12-02",
+    "2026-12-02",
+    "2026-12-04",
+    "2026-12-03",
+  ];
+  console.log("streak", streak(testHabit, "2026-12-04"));
 
   return (
     <div>
