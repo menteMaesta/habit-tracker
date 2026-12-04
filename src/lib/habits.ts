@@ -32,7 +32,7 @@ export function toggleDate(habits: Habit[], id: string, date: string): Habit[] {
       return {
         ...h,
         completedDates: done
-          ? h.completedDates.filter((d) => d != date)
+          ? h.completedDates.filter((d) => d !== date)
           : [...h.completedDates, date],
       };
     }
@@ -46,7 +46,7 @@ export function setReminder(
   time: string | undefined,
 ): Habit[] {
   return habits.map((h) =>
-    h.id == id
+    h.id === id
       ? { ...h, reminder: time === undefined ? undefined : { time } }
       : h,
   );

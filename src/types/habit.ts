@@ -1,9 +1,9 @@
-export type Frecuency = "daily" | "weekly";
+export type Frequency = "daily" | "weekly";
 
 export interface Habit {
   id: string;
   name: string;
-  frequency: Frecuency;
+  frequency: Frequency;
   completedDates: string[];
   reminder?: { time: string };
 }
