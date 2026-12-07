@@ -18,7 +18,7 @@ import {
   sortByMostCompleted,
   totalCompletions,
 } from "./lib/stats";
-import { streak } from "./lib/streak";
+import { longestStreak, streak } from "./lib/streak";
 
 function App() {
   let habits: Habit[] = deepFreeze([
@@ -61,8 +61,21 @@ function App() {
     "2026-12-02",
     "2026-12-04",
     "2026-12-03",
+    "2026-12-05",
+    "2026-12-08",
+    "2026-12-06",
+    "2026-12-09",
+    "2026-12-07",
+    "2026-12-10",
+    "2026-12-20",
+    "2026-12-25",
+    "2026-12-23",
+    "2026-12-21",
+    "2026-12-22",
+    "2026-12-24",
   ];
   console.log("streak", streak(testHabit, "2026-12-04"));
+  console.log("longest streak", longestStreak(testHabit));
 
   return (
     <div>

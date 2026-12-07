@@ -18,3 +18,22 @@ export function streak(habit: Habit, today: string): number {
   }
   return count;
 }
+
+export function longestStreak(habit: Habit): number {
+  // iterate over all set for completedDates and send as today those until end only saving the max
+  // let biggest = 0;
+  // habit.completedDates.forEach((d) => {
+  //   biggest = Math.max(biggest, streak(habit, d));
+  // });
+  // return biggest;
+  const done = new Set(habit.completedDates);
+  let best = 0;
+
+  for (const d of done) {
+    if (done.has(addDays(d, -1))) continue;
+    let len = 1;
+    while (done.has(addDays(d, len))) len++;
+    best = Math.max(best, len);
+  }
+  return best;
+}
