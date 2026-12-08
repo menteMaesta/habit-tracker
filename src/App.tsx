@@ -1,5 +1,6 @@
 import "./App.css";
-import type { Habit } from "./types/habit";
+import { useMemo } from "react";
+import type { Habit } from "./lib";
 import {
   sortByName,
   createHabit,
@@ -9,7 +10,7 @@ import {
   toggleDate,
   setReminder,
   getHabitName,
-} from "./lib/habits";
+} from "./lib";
 import { deepFreeze } from "./lib/deepFreeze";
 import {
   countByFrequency,
@@ -19,6 +20,7 @@ import {
   totalCompletions,
 } from "./lib/stats";
 import { longestStreak, streak } from "./lib/streak";
+import { debounce } from "./lib/debounce";
 
 function App() {
   let habits: Habit[] = deepFreeze([
@@ -76,6 +78,10 @@ function App() {
   ];
   console.log("streak", streak(testHabit, "2026-12-04"));
   console.log("longest streak", longestStreak(testHabit));
+  const testFn = (i: number) => {
+    console.log("Test fn", i);
+  };
+  const debouncedTest = useMemo(() => debounce(testFn, 1000), []);
 
   return (
     <div>
@@ -83,6 +89,15 @@ function App() {
       <ul>Brush theeth</ul>
       <ul>Make breakfast</ul>
       <ul>Turn off lights</ul>
+      <button
+        onClick={() => {
+          for (let i = 0; i < 4; i++) {
+            debouncedTest(i);
+          }
+        }}
+      >
+        Click me to see debounce
+      </button>
     </div>
   );
 }
