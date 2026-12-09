@@ -1,4 +1,4 @@
-import { createReminderScheduler } from "./lib";
+import { createReminderScheduler } from "../src/lib";
 
 // Case 1
 const s = createReminderScheduler();

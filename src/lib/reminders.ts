@@ -38,4 +38,15 @@ export function createReminderScheduler() {
   };
 }
 
+export function msUntil(time: string, now: Date): number {
+  const times = time.split(":");
+  const target = new Date(now);
+  target.setHours(parseInt(times[0]), parseInt(times[1]), 0, 0);
+  if (target < now) {
+    target.setDate(target.getDate() + 1);
+  }
+
+  return target.getTime() - now.getTime();
+}
+
 export type ReminderScheduler = ReturnType<typeof createReminderScheduler>;
