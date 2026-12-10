@@ -1,0 +1,5 @@
+[
+  { "id": "h1", "name": "Run", "frequency": "daily", "completedDates": ["2026-12-07", "2026-12-08"], "reminder": { "time": "07:00" } },
+  { "id": "h2", "name": "Read", "frequency": "daily", "completedDates": ["2026-12-08"] },
+  { "id": "h3", "name": "Meal prep", "frequency": "weekly", "completedDates": [] }
+]

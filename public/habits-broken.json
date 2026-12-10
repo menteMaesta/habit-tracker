@@ -1,0 +1,6 @@
+[
+  { "id": "h1", "name": "Run", "frequency": "daily", "completedDates": ["2026-12-08"] },
+  { "id": "h2", "name": "Stretch", "frequency": "monthly", "completedDates": [] },
+  { "id": "h3", "frequency": "daily", "completedDates": [] },
+  { "id": "h4", "name": "Journal", "frequency": "weekly", "completedDates": "2026-12-01" }
+]
