@@ -1,50 +1,78 @@
-import { debounce, createReminderScheduler, msUntil } from "../src/lib";
+import { sleep, loadMany, loadHabits } from "../src/lib/index";
 
-function makeCounter(): {
-  increment: () => void;
-  getCount: () => number;
-} {
-  let count = 0;
-  return {
-    increment: () => count++,
-    getCount: () => count,
-  };
+export {};
+
+async function f() {
+  console.log("a");
+  await null;
+  console.log("b");
+}
+console.log("1");
+f();
+console.log("2");
+
+try {
+  const res = await fetch("http://localhost:5173/no-file.json");
+  console.log("ok", res.status);
+} catch {
+  console.log("caught");
 }
 
-const log = debounce((s: string) => console.log("debounced:", s), 50);
-log("a");
-log("b");
-log("c");
+const p = Promise.all([
+  sleep(1000).then(() => 1),
+  Promise.reject(new Error("x")),
+  sleep(500),
+]);
+p.then(console.log, (e) => console.log("fail", e.message));
 
-const quiet = debounce(() => console.log("SHOULD NOT PRINT"), 50);
-quiet();
-quiet.cancel();
+const habits = await loadHabits(
+  "http://localhost:5173/habits.json",
+  new AbortController().signal,
+);
+console.log(`Habits should return 3: ${JSON.stringify(habits)}`);
 
-const r = createReminderScheduler();
-r.schedule("read", 30, () => console.log("fired: read"));
-r.schedule("read", 60, () => console.log("fired: read v2"));
-r.schedule("run", 40, () => console.log("fired: run"));
-console.log(r.cancel("run"), r.cancel("nope"));
-console.log(r.pending());
-
-const now = new Date();
-now.setHours(9, 0, 30, 0);
-
-console.log(msUntil("09:30", now));
-console.log(msUntil("09:00", now));
-now.setHours(9, 0, 0, 0);
-console.log(msUntil("08:00", now));
-now.setHours(21, 0, 0, 0);
-console.log(msUntil("20:00", now));
-const decDate = new Date("2026-12-31T21:00:00");
-console.log(msUntil("20:00", decDate));
-
-setTimeout(() => console.log("after:", r.pending()), 100);
-const countA = makeCounter();
-countA.increment();
-countA.increment();
-const countB = makeCounter();
-countB.increment();
+const habitsBroken = await loadHabits(
+  "http://localhost:5173/habits-broken.json",
+  new AbortController().signal,
+);
 console.log(
-  `increment A ${countA.getCount()} increment B: ${countB.getCount()}`,
+  `Habits broken should return 1 habit with 3 rejected: ${JSON.stringify(habitsBroken)}`,
+);
+
+try {
+  await loadHabits(
+    "http://localhost:5173/nope.json",
+    new AbortController().signal,
+  );
+} catch (e) {
+  console.log(`Nope should throw: ${e}`);
+}
+
+try {
+  await loadHabits(
+    "http://localhost:5173/not-an-array.json",
+    new AbortController().signal,
+  );
+} catch (error) {
+  console.log(`Not an array should throw too: ${error}`);
+}
+
+try {
+  await loadHabits(
+    "http://localhost:5173/habits.json",
+    new AbortController().signal,
+    1,
+  );
+} catch (error) {
+  console.log(`Timeout 1 should throw: ${error}`);
+}
+
+const allLoads = await loadMany([
+  "http://localhost:5173/habits.json",
+  "http://localhost:5173/habits-broken.json",
+  "http://localhost:5173/nope.json",
+  "http://localhost:5173/not-an-array.json",
+]);
+console.log(
+  `All loads should list 2 failures: habits: ${JSON.stringify(allLoads.habits)}, failed: ${JSON.stringify(allLoads.failed)}`,
 );

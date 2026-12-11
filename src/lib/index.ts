@@ -6,3 +6,4 @@ export * from "./reminders";
 export * from "./deepFreeze";
 export * from "./once";
 export type * from "../types/habit";
+export * from "./api";
