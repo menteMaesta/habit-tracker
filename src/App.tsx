@@ -9,6 +9,7 @@ import {
 } from "./lib";
 import { Card } from "./components/Card";
 import { HabitList } from "./components/HabitList";
+import { StatsPanel } from "./components/StatsPanel";
 
 const today = new Date().toLocaleDateString("en-CA");
 const daysAgo = (n: number) => addDays(today, -n);
@@ -49,6 +50,7 @@ function App() {
         <HabitList habits={habits} today={today} />
       </Card>
       <Card title="Stats">
+        <StatsPanel habits={habits} />
         {`Total compleitions: ${totalCompletions(habits)} `}
         {`Daily counts: ${frequencyCounts["daily"]} `}
         {`Weekly counts: ${frequencyCounts["weekly"]}`}
