@@ -7,7 +7,7 @@ export const addDays = (date: string, n: number): string => {
 };
 
 // how many consecutive days the habit was completed counting back from today
-export function streak(habit: Habit, today: string): number {
+function dayStreak(habit: Habit, today: string): number {
   const done = new Set(habit.completedDates);
   let day = done.has(today) ? today : addDays(today, -1);
   let count = 0;
@@ -17,6 +17,15 @@ export function streak(habit: Habit, today: string): number {
     day = addDays(day, -1);
   }
   return count;
+}
+
+export function streak(habit: Habit, today: string): number {
+  switch (habit.frequency) {
+    case "daily":
+      return dayStreak(habit, today);
+    case "weekly":
+      return weekStreak(habit, today);
+  }
 }
 
 export function longestStreak(habit: Habit): number {
@@ -36,4 +45,28 @@ export function longestStreak(habit: Habit): number {
     best = Math.max(best, len);
   }
   return best;
+}
+
+function weekDoneChecker(habit: Habit, today: string, w: number): boolean {
+  let start = 7 * w;
+  const end = 7 * (w + 1) - 1;
+
+  while (start <= end) {
+    if (habit.completedDates.includes(addDays(today, -start))) {
+      return true;
+    }
+    start++;
+  }
+  return false;
+}
+
+export function weekStreak(habit: Habit, today: string): number {
+  let w = weekDoneChecker(habit, today, 0) ? 0 : 1;
+  let count = 0;
+
+  while (weekDoneChecker(habit, today, w)) {
+    count++;
+    w++;
+  }
+  return count;
 }
