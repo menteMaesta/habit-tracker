@@ -1,4 +1,5 @@
 import "./App.css";
+import { useState } from "react";
 import type { Habit } from "./lib";
 import {
   createHabit,
@@ -6,6 +7,8 @@ import {
   countByFrequency,
   deepFreeze,
   addDays,
+  toggleDate,
+  removeHabit,
 } from "./lib";
 import { Card } from "./components/Card";
 import { HabitList } from "./components/HabitList";
@@ -13,11 +16,14 @@ import { StatsPanel } from "./components/StatsPanel";
 
 const today = new Date().toLocaleDateString("en-CA");
 const daysAgo = (n: number) => addDays(today, -n);
-const habits: Habit[] = deepFreeze([
-  createHabit({ name: "Asterisk", frequency: "daily" }),
+const initialHabits: Habit[] = deepFreeze([
+  {
+    ...createHabit({ name: "Asterisk", frequency: "daily" }),
+    completedDates: [today],
+  },
   {
     ...createHabit({ name: "Tsterisk", frequency: "weekly" }),
-    completedDates: [daysAgo(1), daysAgo(2)],
+    completedDates: [daysAgo(1), daysAgo(2), today],
   },
   {
     ...createHabit({ name: "Osterisk", frequency: "daily" }),
@@ -33,21 +39,47 @@ const habits: Habit[] = deepFreeze([
       daysAgo(11),
     ],
   },
-  createHabit({
-    name: "Wsterisk",
-    frequency: "weekly",
-    reminder: { time: "12:30" },
-  }),
+  {
+    ...createHabit({
+      name: "Wsterisk",
+      frequency: "weekly",
+      reminder: { time: "12:30" },
+    }),
+  },
 ]);
 
 function App() {
+  const [habits, setHabits] = useState(initialHabits);
   const frequencyCounts = countByFrequency(habits);
 
+  const onToggle = (id: string) => {
+    setHabits((prev) => toggleDate(prev, id, today));
+  };
+  const onDelete = (id: string) => {
+    setHabits((prev) => removeHabit(prev, id));
+  };
+  const onAllDone = () => {
+    const unfinished = habits.filter((h) => !h.completedDates.includes(today));
+    unfinished.forEach((h) => onToggle(h.id));
+  };
+
   return (
-    <div>
+    <div className="board">
       <h1>Habit Tracker</h1>
       <Card title="Today">
-        <HabitList habits={habits} today={today} />
+        <span>{`${habits.filter((h) => h.completedDates.includes(today)).length} of ${habits.length} done today`}</span>
+        <button
+          onClick={onAllDone}
+          disabled={!habits.some((h) => !h.completedDates.includes(today))}
+        >
+          Mark all done
+        </button>
+        <HabitList
+          habits={habits}
+          today={today}
+          onDelete={onDelete}
+          onToggle={onToggle}
+        />
       </Card>
       <Card title="Stats">
         <StatsPanel habits={habits} />

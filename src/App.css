@@ -167,7 +167,7 @@
 
   &::before,
   &::after {
-    content: '';
+    content: "";
     position: absolute;
     top: -4.5px;
     border: 5px solid transparent;
@@ -181,4 +181,40 @@
     right: 0;
     border-right-color: var(--border);
   }
+}
+.board {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-evenly;
+}
+section {
+  height: 40vh;
+}
+.habit-list {
+  height: 100%;
+  list-style: none;
+  padding: 0;
+}
+.badge {
+  padding: 0.25rem;
+  border-radius: 1rem;
+  color: black;
+  font-weight: normal;
+}
+.badge-daily {
+  background-color: rgb(255, 181, 240);
+}
+.badge-weekly {
+  background-color: rgb(175, 230, 251);
+}
+.habit-item {
+  border: solid 1px rgb(203, 203, 203);
+  border-radius: 0.5rem;
+  margin: 0.25rem;
+  padding: 0.5rem;
+}
+.habit-title {
+  font-weight: bold;
+  color: black;
 }
