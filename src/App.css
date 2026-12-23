@@ -188,11 +188,8 @@
   flex-direction: column;
   justify-content: space-evenly;
 }
-section {
-  height: 40vh;
-}
+
 .habit-list {
-  height: 100%;
   list-style: none;
   padding: 0;
 }

@@ -1,6 +1,7 @@
 import type { Habit } from "../types/habit";
 import { streak } from "../lib/index";
 import { FrequencyBadge } from "./FrequencyBadge";
+import { WeekStrip } from "./WeekStrip";
 
 export function HabitItem({
   habit,
@@ -39,6 +40,7 @@ export function HabitItem({
       >
         x
       </button>
+      <WeekStrip today={today} habit={habit} />
     </li>
   );
 }

@@ -13,6 +13,7 @@ import {
 import { Card } from "./components/Card";
 import { HabitList } from "./components/HabitList";
 import { StatsPanel } from "./components/StatsPanel";
+import { AddHabitForm } from "./components/AddHabitForm";
 
 const today = new Date().toLocaleDateString("en-CA");
 const daysAgo = (n: number) => addDays(today, -n);
@@ -79,6 +80,11 @@ function App() {
           today={today}
           onDelete={onDelete}
           onToggle={onToggle}
+        />
+        <AddHabitForm
+          onAdd={(n) => {
+            setHabits((prev) => [...prev, createHabit(n)]);
+          }}
         />
       </Card>
       <Card title="Stats">
