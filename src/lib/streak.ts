@@ -70,3 +70,23 @@ export function weekStreak(habit: Habit, today: string): number {
   }
   return count;
 }
+
+function getGap(a: string, b: string): number {
+  const aDay = new Date(`${a}T00:00:00Z`);
+  const bDay = new Date(`${b}T00:00:00Z`);
+
+  const time = bDay.getTime() - aDay.getTime();
+  return time / 86400000;
+}
+
+export function longestGap(habit: Habit): number {
+  const dates = [...new Set(habit.completedDates)].toSorted();
+  if (dates.length < 2) return 0;
+
+  let maxGap = 0;
+  for (let i = 0; i < dates.length - 1; i++) {
+    maxGap = Math.max(maxGap, getGap(dates[i], dates[i + 1]));
+  }
+
+  return maxGap;
+}

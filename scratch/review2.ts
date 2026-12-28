@@ -1,4 +1,4 @@
-import { createHabit, streak, addDays } from "../src/lib";
+import { createHabit, streak, addDays, longestGap } from "../src/lib";
 import type { Frequency, Habit } from "../src/lib";
 
 const today = "2026-12-18"; // fixed, so results never change
@@ -16,3 +16,5 @@ console.log(
   streak(make("daily", [0, 1, 2, 3, 6]), today),
   "(expected 4)",
 );
+
+console.log(longestGap(make("weekly", [9, 16])));
