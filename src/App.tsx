@@ -20,7 +20,7 @@ function App() {
   const [habits, setHabits] = useState<Habit[]>([]);
   const [skipped, setSkip] = useState(0);
   const [loading, setLoading] = useState(true);
-  const [url, setUrl] = useState("/habits.json");
+  const [url, setUrl] = useState("habits.json");
   const [failure, setFailure] = useState("");
   const [attempt, setAttempt] = useState(0);
   const frequencyCounts = countByFrequency(habits);
@@ -29,7 +29,10 @@ function App() {
     const ctrl = new AbortController();
     async function run() {
       try {
-        const r = await loadHabits(url, ctrl.signal);
+        const r = await loadHabits(
+          `${import.meta.env.BASE_URL}${url}`,
+          ctrl.signal,
+        );
         if (ctrl.signal.aborted) return;
         setHabits(r.habits);
         setSkip(r.rejected);
@@ -81,10 +84,10 @@ function App() {
               reset();
             }}
           >
-            <option value="/habits.json">/habits.json</option>
-            <option value="/habits-broken.json">/habits-broken.json</option>
-            <option value="/not-an-array.json">/not-an-array.json</option>
-            <option value="/missing.json">/missing.json</option>
+            <option value="habits.json">/habits.json</option>
+            <option value="habits-broken.json">/habits-broken.json</option>
+            <option value="not-an-array.json">/not-an-array.json</option>
+            <option value="missing.json">/missing.json</option>
           </select>
         </div>
         <span>{`${habits.filter((h) => h.completedDates.includes(today)).length} of ${habits.length} done today`}</span>

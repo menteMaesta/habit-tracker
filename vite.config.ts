@@ -5,4 +5,5 @@ import { defineConfig } from "vite";
 export default defineConfig({
   plugins: [react()],
   appType: "mpa",
+  base: "/habit-tracker/",
 });
