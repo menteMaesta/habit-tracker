@@ -1,74 +1,37 @@
 import "./App.css";
-import { useState, useEffect } from "react";
-import type { Habit } from "./lib";
-import {
-  createHabit,
-  totalCompletions,
-  countByFrequency,
-  loadHabits,
-  toggleDate,
-  removeHabit,
-} from "./lib";
+import { useEffect } from "react";
+import { totalCompletions, countByFrequency } from "./lib";
 import { Card } from "./components/Card";
 import { HabitList } from "./components/HabitList";
 import { StatsPanel } from "./components/StatsPanel";
 import { AddHabitForm } from "./components/AddHabitForm";
-
-const today = new Date().toLocaleDateString("en-CA");
+import { useHabits } from "./hooks/useHabits";
 
 function App() {
-  const [habits, setHabits] = useState<Habit[]>([]);
-  const [skipped, setSkip] = useState(0);
-  const [loading, setLoading] = useState(true);
-  const [url, setUrl] = useState("habits.json");
-  const [failure, setFailure] = useState("");
-  const [attempt, setAttempt] = useState(0);
+  const {
+    habits,
+    loading,
+    failure,
+    skipped,
+    url,
+    changeUrl,
+    retry,
+    toggle,
+    remove,
+    add,
+    markAllDone,
+    today,
+  } = useHabits();
   const frequencyCounts = countByFrequency(habits);
+  const done = habits.filter((h) => h.completedDates.includes(today)).length;
 
   useEffect(() => {
-    const ctrl = new AbortController();
-    async function run() {
-      try {
-        const r = await loadHabits(
-          `${import.meta.env.BASE_URL}${url}`,
-          ctrl.signal,
-        );
-        if (ctrl.signal.aborted) return;
-        setHabits(r.habits);
-        setSkip(r.rejected);
-        setLoading(false);
-      } catch (e) {
-        if (ctrl.signal.aborted) return;
-        setFailure(e instanceof Error ? e.message : "Unknown error");
-        setLoading(false);
-      }
+    if (habits.length > 0) {
+      document.title = `${done}/${habits.length} done · Habit Tracker`;
+    } else {
+      document.title = `Habit Tracker`;
     }
-    void run();
-    return () => {
-      ctrl.abort();
-    };
-  }, [url, attempt]);
-  const reset = () => {
-    setHabits([]);
-    setSkip(0);
-    setFailure("");
-    setLoading(true);
-  };
-  const onRetry = () => {
-    reset();
-    setAttempt((prev) => prev + 1);
-  };
-
-  const onToggle = (id: string) => {
-    setHabits((prev) => toggleDate(prev, id, today));
-  };
-  const onDelete = (id: string) => {
-    setHabits((prev) => removeHabit(prev, id));
-  };
-  const onAllDone = () => {
-    const unfinished = habits.filter((h) => !h.completedDates.includes(today));
-    unfinished.forEach((h) => onToggle(h.id));
-  };
+  }, [done, habits.length]);
 
   return (
     <div className="board">
@@ -76,23 +39,16 @@ function App() {
       <Card title="Today">
         <div>
           <label htmlFor="urlSelect">Select url</label>
-          <select
-            id="urlSelect"
-            value={url}
-            onChange={(e) => {
-              setUrl(e.target.value);
-              reset();
-            }}
-          >
+          <select id="urlSelect" value={url} onChange={changeUrl}>
             <option value="habits.json">/habits.json</option>
             <option value="habits-broken.json">/habits-broken.json</option>
             <option value="not-an-array.json">/not-an-array.json</option>
             <option value="missing.json">/missing.json</option>
           </select>
         </div>
-        <span>{`${habits.filter((h) => h.completedDates.includes(today)).length} of ${habits.length} done today`}</span>
+        <span>{`${done} of ${habits.length} done today`}</span>
         <button
-          onClick={onAllDone}
+          onClick={markAllDone}
           disabled={!habits.some((h) => !h.completedDates.includes(today))}
         >
           Mark all done
@@ -100,7 +56,7 @@ function App() {
         {failure.length > 0 ? (
           <div>
             <p>{failure}</p>
-            <button onClick={onRetry}>Retry</button>
+            <button onClick={retry}>Retry</button>
           </div>
         ) : loading ? (
           <p>Loading...</p>
@@ -109,17 +65,13 @@ function App() {
             <HabitList
               habits={habits}
               today={today}
-              onDelete={onDelete}
-              onToggle={onToggle}
+              onDelete={remove}
+              onToggle={toggle}
             />
             {skipped > 0 && <p>{skipped} habits skipped</p>}
           </>
         )}
-        <AddHabitForm
-          onAdd={(n) => {
-            setHabits((prev) => [...prev, createHabit(n)]);
-          }}
-        />
+        <AddHabitForm onAdd={add} />
       </Card>
       <Card title="Stats">
         <StatsPanel habits={habits} />
